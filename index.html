@@ -47,8 +47,18 @@
       <p><a href="info.html">Scopri le sedi e come arrivare</a></p>
       <p class="reading-text">Festival ed eventi sono immaginari. I nomi degli spazi sono di fantasia; le sedi del Politecnico sono riferimenti geografici per questo progetto didattico. Non si tratta di un evento reale.</p>
     </section>
+
+    <section class="content-section" aria-labelledby="titolo-notizie">
+      <p class="eyebrow">Dalla città</p>
+      <h2 id="titolo-notizie">Notizie da Torino</h2>
+      <p id="stato-notizie" class="reading-text" aria-live="polite"></p>
+      <ul id="elenco-notizie" class="venues"></ul>
+      <p class="event-meta">Fonte: <a href="https://www.ansa.it/piemonte/" target="_blank" rel="noopener">ANSA Piemonte</a> (feed RSS).</p>
+    </section>
   </main>
 
   <footer class="site-footer"><div class="container"><p>Segnale · Progetto didattico · Festival immaginario</p></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="notizie.js"></script>
 </body>
 </html>

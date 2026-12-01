@@ -21,3 +21,22 @@
 * **Richiesta:** Aggiungere in `info.html` un riquadro con le condizioni meteo attuali a Torino usando l'API pubblica Open-Meteo, indicando la licenza e gestendo eventuali errori solo dentro il riquadro.
 * **Proposta AI:** Inserimento della sezione `#riquadro-meteo` in `info.html` e creazione dello script `meteo.js` con chiamata singola all'endpoint Open-Meteo per le coordinate di Torino (`45.0703, 7.6869`), visualizzando `temperature_2m`, `wind_speed_10m`, orario di rilevazione e fonte `Open-Meteo (CC BY 4.0)`.
 * **Azione e verifica:** Ho verificato con Live Preview che i dati reali vengano mostrati correttamente e che, simulando un indirizzo API errato, l'errore resti confinato al riquadro meteo senza compromettere galleria Swiper e mappa uMap.
+
+---
+
+## Sessione 2 — 1 dicembre 2026 (Esercitazione 9)
+
+### 1. Conversione CSV e preparazione Foglio Google (dati/sedi.csv, dati/eventi.csv)
+- Richiesta: Convertire dati/sedi.json e dati/eventi.json in formato CSV mantenendo gli stessi identici nomi dei campi per importarli su Google Fogli senza conversione automatica dei tipi, e impostare la terza scheda notizie con IMPORTFEED da ANSA Piemonte.
+- Proposta AI: Generazione dei file dati/sedi.csv (3 sedi) e dati/eventi.csv (6 eventi) con virgolette attorno ai campi contenenti virgole, e formula =CHOOSECOLS(IMPORTFEED("https://www.ansa.it/piemonte/notizie/piemonte_rss.xml"; "items"; FALSO; 5); 1; 2; 3) per la scheda notizie.
+- Azione e verifica: Ho creato dati/sedi.csv e dati/eventi.csv nella repository, li ho importati nel Foglio Google deselezionando la conversione automatica di numeri e date, ho aggiunto la scheda notizie e ho pubblicato singolarmente tutte e tre le schede in formato CSV.
+
+### 2. Collegamento del Programma ai CSV pubblicati (programma.html, programma.js)
+- Richiesta: Modificare programma.html e programma.js per leggere i dati dagli URL CSV pubblicati di Google Fogli tramite Papa Parse invece che dai file JSON locali.
+- Proposta AI: Inclusione di Papa Parse da CDN in programma.html e riscrittura di programma.js con fetch sui due URL CSV, confronto tra sede_id e id come stringhe (poiché nei CSV tutti i valori sono testo) e gestione degli stati di caricamento, vuoto ed errore.
+- Azione e verifica: Ho aggiornato i due file e verificato in Live Preview e nel pannello Network (200 OK sui due endpoint pub) che le 6 schede vengano generate correttamente e che modificando il nome di una sede sul Foglio Google l'aggiornamento si rifletta nella pagina senza commit.
+
+### 3. Sezione Notizie da Torino nella Home (index.html, notizie.js)
+- Richiesta: Aggiungere nella Home un riquadro con al massimo 5 notizie lette dalla scheda notizie pubblicata in CSV, mostrando data in italiano, titolo linkato all'articolo e fonte visibile, senza testo completo né immagini.
+- Proposta AI: Aggiunta della sezione #titolo-notizie in index.html e creazione dello script notizie.js con parsing CSV via Papa Parse, formattazione delle date con toLocaleDateString('it-IT') e gestione isolata degli errori nel solo riquadro.
+- Azione e verifica: Ho verificato che le 5 notizie compaiano correttamente in fondo alla Home con link funzionanti verso ANSA Piemonte e che, simulando un URL errato, il messaggio di errore resti confinato al riquadro senza bloccare il resto della pagina.
